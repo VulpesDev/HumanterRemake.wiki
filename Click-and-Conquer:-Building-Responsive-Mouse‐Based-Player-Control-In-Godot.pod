@@ -47,12 +47,55 @@
   </p>
   <img src="https://github.com/user-attachments/assets/26633152-c36b-4baa-afd6-fca723665a0a" alt="Z Interpolated in the Middle" width="750">
 
-  <h4>Normalizing the Vector</h4>
+<h3>In Godot</h3>  
+It's time to write some code!
+
+<table>
+  <tr>
+    <td>
+      <pre>
+<code>
+private Vector2 P;
+private Vector2 T;
+private float t = 0.0f;
+
+// Called every frame. 'delta' is the elapsed time since the previous frame.
+public override void _Process(double delta)
+{
+    if (Input.IsActionPressed("ui_left_click"))
+    {
+        lastMousePos = GetViewport().GetMousePosition();
+        P = Position;
+        T = lastMousePos;
+        t = 0.0f;
+    }
+
+    if (t <= 1 && (T - P).Length() > 0)
+    {
+        t += 0.1f;
+        Position = P + (T - P) * t;
+    }
+}</code></pre>
+    </td>
+    <td>
+      <img src="https://github.com/user-attachments/assets/9756ab54-60e4-4875-be3a-3d780abd8bd5" 
+           alt="Image"
+           style="max-width: 100%; height: auto;">
+    </td>
+  </tr>
+</table>
+
+
+
+<h4>Normalizing the Vector</h4>
   <p>
     While this formula works, it doesn’t normalize the vector. This means the movement speed varies based on the distance between <strong>P</strong> and <strong>T</strong>. To normalize, we divide the vector by its magnitude (length):
   </p>
   <pre><code>Normalized Direction = (T - P) / |T - P|</code></pre>
-  <p>
+  
+
+
+<p>
     To control the movement speed, we multiply the normalized direction by a constant speed <code>S</code> and 
     <code>Δt</code> (time step):
   </p>
